@@ -410,6 +410,9 @@ section .container p.section-lead:last-child{margin-bottom:0;}
 .grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;}
 .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
 .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;}
+/* Partnerkarten: vier nebeneinander erst ab 1141 px, darunter zwei – sonst
+   passen die ausgeschriebenen Berufstitel nicht in eine Zeile. */
+@media (max-width:1140px){ .grid-4{grid-template-columns:repeat(2,1fr);} }
 @media (max-width:960px){ .grid-4{grid-template-columns:repeat(2,1fr);} .grid-5{grid-template-columns:repeat(2,1fr);} .grid-3{grid-template-columns:1fr;} .grid-2{grid-template-columns:1fr;} }
 @media (max-width:560px){ .grid-4{grid-template-columns:1fr;} .grid-5{grid-template-columns:1fr;} }
 
@@ -433,9 +436,31 @@ section .container p.section-lead:last-child{margin-bottom:0;}
 
 /* Team */
 .person{text-align:left;}
-.person .p-body{padding:20px 20px 24px;}
-.person h3{margin:0 0 4px;font-size:var(--fs-3);}
-.person .role{font-size:var(--fs-1);color:var(--accent);font-weight:600;margin-bottom:8px;}
+.grid-4{container-type:inline-size;}
+/* Die Karten einer Reihe teilen sich ein Zeilenraster (subgrid): Name, Titel und
+   Werdegang beginnen in allen Karten auf derselben Höhe, auch wenn ein Name mit
+   akademischem Grad zweizeilig ist und ein anderer einzeilig. */
+.grid-4 > .person{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0;}
+.grid-4 > .person .p-body{display:contents;}
+.person .p-body > *{margin-left:16px;margin-right:16px;}
+.person h3{margin-top:20px;margin-bottom:4px;font-size:var(--fs-3);align-self:end;}
+.person .p-body > :last-child{margin-bottom:24px;}
+@supports not (grid-template-rows:subgrid){
+  .grid-4 > .person{display:block;}
+  .grid-4 > .person .p-body{display:block;padding:20px 0 24px;}
+  .person h3{margin-top:0;}
+}
+.person .role{font-size:var(--fs-1);color:var(--accent);font-weight:600;margin-bottom:8px;line-height:1.45;}
+/* Berufstitel immer in einer Zeile, darunter die Rolle. Die Titelzeile wird nur
+   dann kleiner, wenn die längste Fassung („Wirtschaftsprüferin Steuerberaterin“,
+   17,4-fache der Schriftgröße breit, mit etwas Luft 17,8) sonst nicht in die Karte passt – in allen
+   Karten gleich, weil alle Karten gleich breit sind. */
+.person .role span{display:block;}
+.person h3 .grad{white-space:nowrap;}
+.person .role .titel{white-space:nowrap;--karte:calc((100cqi - 72px) / 4);font-size:min(var(--fs-1), calc((var(--karte) - 32px) / 17.8));}
+@media (max-width:1140px){ .person .role .titel{--karte:calc((100cqi - 24px) / 2);} }
+@media (max-width:560px){ .person .role .titel{--karte:100cqi;} }
+.role-line{font-size:var(--fs-2);color:var(--accent);font-weight:600;margin:-8px 0 16px;}
 .person p{font-size:var(--fs-2);line-height:1.55;color:var(--text-body);margin:0;}
 /* Beruflicher Werdegang in der Partnerkarte: Zeitraum klein und kräftig, darunter die Station. */
 .person .cv{margin-top:14px;padding-top:14px;border-top:1px solid var(--border);}
