@@ -456,8 +456,10 @@ section .container p.section-lead:last-child{margin-bottom:0;}
    17,4-fache der Schriftgröße breit, mit etwas Luft 17,8) sonst nicht in die Karte passt – in allen
    Karten gleich, weil alle Karten gleich breit sind. */
 .person .role span{display:block;}
-/* Akademische Grade (vor dem Namen bzw. LL.M. danach) eine Stufe kleiner als der Name. */
-.person h3 .grad{white-space:nowrap;font-size:var(--fs-2);}
+/* Größenfolge in der Karte: Name (17 px) > Berufstitel und Rolle (13 px, die
+   Titelzeile am Desktop bis 12 px, auf sehr schmalen Handys bis 11,5 px) >
+   akademische Grade (11 px, vor dem Namen bzw. LL.M. danach). */
+.person h3 .grad{white-space:nowrap;font-size:11px;letter-spacing:.01em;}
 .person .role .titel{white-space:nowrap;--karte:calc((100cqi - 72px) / 4);font-size:min(var(--fs-1), calc((var(--karte) - 32px) / 17.8));}
 @media (max-width:1140px){ .person .role .titel{--karte:calc((100cqi - 24px) / 2);} }
 @media (max-width:560px){ .person .role .titel{--karte:100cqi;} }
