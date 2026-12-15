@@ -271,7 +271,10 @@ header.scrolled::before{
 /* Eine Kopfleiste: Logo, fünf Menüpunkte, Sprache, Kontakt. Band, Rechtliches,
    LinkedIn und Hell/Dunkel sind in den Footer bzw. ganz gewichen. */
 .nav-inner{max-width:1120px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px;}
-nav.main-nav{display:flex;gap:32px;font-size:var(--fs-2);font-weight:600;}
+/* 24 px Abstand und kein Umbruch: „Karriere und Ausbildung“ passt so mit gut
+   30 px Reserve in die 1120 px breite Zeile (gemessen ab 1141 px Fensterbreite). */
+nav.main-nav{display:flex;gap:24px;font-size:var(--fs-2);font-weight:600;}
+nav.main-nav a{white-space:nowrap;}
 nav.main-nav a{opacity:.75;transition:opacity .15s;}
 nav.main-nav a:hover,nav.main-nav a.active{opacity:1;}
 .cta-btn{background:var(--himbeere-fix);color:var(--creme);padding:11px 20px;border-radius:var(--r-s);font-size:var(--fs-2);font-weight:600;white-space:normal;text-align:center;display:inline-block;}
@@ -407,6 +410,9 @@ section .container p.section-lead:last-child{margin-bottom:0;}
 .grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;}
 .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
 .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;}
+/* Partnerkarten: vier nebeneinander erst ab 1141 px, darunter zwei – sonst
+   passen die ausgeschriebenen Berufstitel nicht in eine Zeile. */
+@media (max-width:1140px){ .grid-4{grid-template-columns:repeat(2,1fr);} }
 @media (max-width:960px){ .grid-4{grid-template-columns:repeat(2,1fr);} .grid-5{grid-template-columns:repeat(2,1fr);} .grid-3{grid-template-columns:1fr;} .grid-2{grid-template-columns:1fr;} }
 @media (max-width:560px){ .grid-4{grid-template-columns:1fr;} .grid-5{grid-template-columns:1fr;} }
 
@@ -430,10 +436,42 @@ section .container p.section-lead:last-child{margin-bottom:0;}
 
 /* Team */
 .person{text-align:left;}
-.person .p-body{padding:20px 20px 24px;}
-.person h3{margin:0 0 4px;font-size:var(--fs-3);}
-.person .role{font-size:var(--fs-1);color:var(--accent);font-weight:600;margin-bottom:8px;}
+.grid-4{container-type:inline-size;}
+/* Die Karten einer Reihe teilen sich ein Zeilenraster (subgrid): Name, Titel und
+   Werdegang beginnen in allen Karten auf derselben Höhe, auch wenn ein Name mit
+   akademischem Grad zweizeilig ist und ein anderer einzeilig. */
+.grid-4 > .person{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0;}
+.grid-4 > .person .p-body{display:contents;}
+.person .p-body > *{margin-left:16px;margin-right:16px;}
+.person h3{margin-top:20px;margin-bottom:4px;font-size:var(--fs-3);align-self:end;}
+.person .p-body > :last-child{margin-bottom:24px;}
+@supports not (grid-template-rows:subgrid){
+  .grid-4 > .person{display:block;}
+  .grid-4 > .person .p-body{display:block;padding:20px 0 24px;}
+  .person h3{margin-top:0;}
+}
+.person .role{font-size:var(--fs-1);color:var(--accent);font-weight:600;margin-bottom:8px;line-height:1.45;}
+/* Berufstitel immer in einer Zeile, darunter die Rolle. Die Titelzeile wird nur
+   dann kleiner, wenn die längste Fassung („Wirtschaftsprüferin Steuerberaterin“,
+   17,4-fache der Schriftgröße breit, mit etwas Luft 17,8) sonst nicht in die Karte passt – in allen
+   Karten gleich, weil alle Karten gleich breit sind. */
+.person .role span{display:block;}
+/* Größenfolge in der Karte: Name (17 px) > Berufstitel und Rolle (13 px, die
+   Titelzeile am Desktop bis 12 px, auf sehr schmalen Handys bis 11,5 px) >
+   akademische Grade (11 px, vor dem Namen bzw. LL.M. danach). */
+.person h3 .grad{white-space:nowrap;font-size:11px;letter-spacing:.01em;}
+.person .role .titel{white-space:nowrap;--karte:calc((100cqi - 72px) / 4);font-size:min(var(--fs-1), calc((var(--karte) - 32px) / 17.8));}
+@media (max-width:1140px){ .person .role .titel{--karte:calc((100cqi - 24px) / 2);} }
+@media (max-width:560px){ .person .role .titel{--karte:100cqi;} }
+.role-line{font-size:var(--fs-2);color:var(--accent);font-weight:600;margin:-8px 0 16px;}
 .person p{font-size:var(--fs-2);line-height:1.55;color:var(--text-body);margin:0;}
+/* Beruflicher Werdegang in der Partnerkarte: Zeitraum klein und kräftig, darunter die Station. */
+.person .cv{margin-top:14px;padding-top:14px;border-top:1px solid var(--border);}
+.person .cv-title{display:block;font-size:var(--fs-1);font-weight:600;letter-spacing:var(--ls-wide);text-transform:uppercase;color:var(--text-muted);margin-bottom:10px;}
+.person .cv ul{list-style:none;margin:0;padding:0;}
+.person .cv li{font-size:var(--fs-2);line-height:1.5;color:var(--text-body);margin:0 0 10px;}
+.person .cv li:last-child{margin-bottom:0;}
+.person .cv li b{display:block;font-size:var(--fs-1);font-weight:600;color:var(--text);}
 
 /* CTA band */
 /* Abschluss-Band: auf dem Seitengrund, durch eine feine Linie abgesetzt —
@@ -493,6 +531,7 @@ footer{background:var(--wein-fix);color:var(--creme);padding:56px 24px 0;margin-
 .legal-content h2:first-child{margin-top:0;}
 .legal-content p, .legal-content li{font-size:var(--fs-2);line-height:1.7;color:var(--text-deep);margin:0 0 12px;}
 .legal-content ul{padding-left:20px;}
+.legal-content h3{font-size:var(--fs-2);font-weight:600;color:var(--text);margin:24px 0 8px;letter-spacing:var(--ls-wide);text-transform:uppercase;}
 .legal-content .fill{background:var(--highlight-bg);padding:1px 6px;border-radius:var(--r-s);color:var(--highlight-text);font-weight:600;}
 .lang-notice{color:var(--text-muted);font-style:italic;font-size:var(--fs-1);line-height:1.6;border-left:2px solid var(--border-card);padding-left:14px;margin:0 0 28px;}
 .lang-notice a{color:var(--accent);text-decoration:underline;font-style:normal;}
@@ -682,8 +721,12 @@ p.section-lead.note{font-size:var(--fs-2);margin-top:24px;}
 
 /* ================= Bildflächen ================= */
 .shot{position:relative;overflow:hidden;border-radius:var(--r-l);background:var(--surface);}
-.shot img{width:100%;height:100%;object-fit:cover;display:block;
-  filter:saturate(1.04) contrast(1.03);}
+/* Fotos so zeigen, wie der Fotograf sie geliefert hat: kein Farbfilter. */
+.shot img{width:100%;height:100%;object-fit:cover;display:block;}
+/* Partnerporträts in den Karten: hochkant 4:5, oben bündig mit der Karte. */
+.person .shot.portrait{aspect-ratio:4/5;border-radius:0;}
+.shot.lead-shot{margin-bottom:36px;}
+.shot.side-shot{margin-top:24px;}
 .shot.r43{aspect-ratio:4/3;} .shot.r32{aspect-ratio:3/2;}
 .shot.r11{aspect-ratio:1/1;} .shot.r21{aspect-ratio:21/9;} .shot.r169{aspect-ratio:16/9;}
 .shot-cap{font-size:var(--fs-1);color:var(--text-muted);margin-top:10px;line-height:1.5;}
