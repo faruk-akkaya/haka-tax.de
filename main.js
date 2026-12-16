@@ -111,3 +111,38 @@
   var el = document.getElementById('copyYear');
   if(el) el.textContent = Math.max(2027, new Date().getFullYear());
 })();
+
+// Lange Wörter als unteilbaren Block auszeichnen (siehe .wort in styles.css):
+// Sie rutschen dann als Ganzes in die nächste Zeile und werden nur getrennt,
+// wenn sie allein länger sind als eine ganze Zeile. Zusammengesetzte Wörter mit
+// Bindestrich oder Schrägstrich („Gesellschafter-Geschäftsführer-Fragen“)
+// bleiben an diesen Zeichen trennbar.
+(function(){
+  var MIN = 10;
+  var SKIP = 'script,style,svg,textarea,select,option,button,a,code,pre,.wort,.titel';
+  var lang = /\p{L}/u;
+  var nodes = [];
+  var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: function(n){
+      if(!n.parentElement || n.parentElement.closest(SKIP)) return NodeFilter.FILTER_REJECT;
+      return /[^\s\u00a0\-\/]{10,}/.test(n.data) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    }
+  });
+  var n; while((n = tw.nextNode())) nodes.push(n);
+  nodes.forEach(function(node){
+    var frag = document.createDocumentFragment();
+    node.data.split(/([^\s\u00a0\-\/]+[\-\/]?)/).forEach(function(part){
+      if(!part) return;
+      var letters = part.replace(/[^\p{L}]/gu, '').length;
+      if(letters >= MIN && lang.test(part)){
+        var span = document.createElement('span');
+        span.className = 'wort';
+        span.textContent = part;
+        frag.appendChild(span);
+      } else {
+        frag.appendChild(document.createTextNode(part));
+      }
+    });
+    node.parentNode.replaceChild(frag, node);
+  });
+})();
