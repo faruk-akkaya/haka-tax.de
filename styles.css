@@ -51,6 +51,8 @@
      --papier-2  Sektionen, Karten, Formularfelder
    Gold ist nie Textfarbe auf hellem Grund (erfüllt dort kein AA) — nur
    Fläche, Linie oder Icon. */
+/* Die Website gibt es nur hell; auch Formularfelder und Scrollleisten bleiben hell. */
+:root{color-scheme:light;}
 :root{
   --gold:#D9A441;
   --graualt:#8B7D85;
@@ -131,75 +133,6 @@
 
 }
 
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    /* Markenwerte auf dunklem Grund laut Vorgabe: Gold bleibt unverändert,
-       die anderen drei werden 50 % Richtung Weiß aufgehellt. */
-    --gold:#D9A441;
-    --graualt:#C5BEC2;
-    --himbeere:#CD8FA9;
-    --wein:#AD8998;
-    --tinte:#F0ECE1;
-    --papier:#1B1714;
-    --papier-2:#272219;
-    --surface-glass-strong:rgba(27,23,20,.82);
-    --shadow-float:0 12px 32px rgba(0,0,0,.45);
-    --header-glass:rgba(27,23,20,.86);
-    --header-glass-scrolled:rgba(27,23,20,.52);
-    --header-glass-edge:rgba(240,236,225,.1);
-    --menu-glass:rgba(27,23,20,.8);
-    --menu-shadow:rgba(0,0,0,.35);
-    --header-hairline:rgba(240,236,225,.1);
-    --header-shadow:rgba(0,0,0,.45);
-    --border-faint:#272219;
-    --border:#362F22;
-    --border-card:#302A1F;
-    --border-input:#3D3527;
-    --border-hover:#4D4433;
-    --text-muted:#A79AA3;
-    --text-body:#D6CFC2;
-    --text-deep:#E8E2D6;
-    /* Die Himbeere der Dunkelfassung (#CD8FA9) erreicht als kleiner Text auf
-       #1B1714 bereits 6,8:1 — eine zusätzlich abgeleitete Link-Variante wie
-       früher ist damit nicht mehr nötig. */
-    --accent:var(--himbeere);
-    --accent-2:var(--wein);
-    --selection-text:var(--tinte-fix);
-    --highlight-bg:#4A3B1A;
-    --highlight-text:#F5D98C;
-  }
-}
-:root[data-theme="dark"]{
-  --gold:#D9A441;
-  --graualt:#C5BEC2;
-  --himbeere:#CD8FA9;
-  --wein:#AD8998;
-  --tinte:#F0ECE1;
-  --papier:#1B1714;
-  --papier-2:#272219;
-  --surface-glass-strong:rgba(27,23,20,.82);
-  --shadow-float:0 12px 32px rgba(0,0,0,.45);
-  --header-glass:rgba(27,23,20,.86);
-  --header-glass-scrolled:rgba(27,23,20,.52);
-  --header-glass-edge:rgba(240,236,225,.1);
-  --menu-glass:rgba(27,23,20,.8);
-  --menu-shadow:rgba(0,0,0,.35);
-  --header-hairline:rgba(240,236,225,.1);
-  --header-shadow:rgba(0,0,0,.45);
-  --border-faint:#272219;
-  --border:#362F22;
-  --border-card:#302A1F;
-  --border-input:#3D3527;
-  --border-hover:#4D4433;
-  --text-muted:#A79AA3;
-  --text-body:#D6CFC2;
-  --text-deep:#E8E2D6;
-  --accent:var(--himbeere);
-  --accent-2:var(--wein);
-  --selection-text:var(--tinte-fix);
-  --highlight-bg:#4A3B1A;
-  --highlight-text:#F5D98C;
-}
 *{box-sizing:border-box;}
 html{scroll-behavior:smooth;height:100%;}
 body{
@@ -291,24 +224,12 @@ nav.main-nav a:hover,nav.main-nav a.active{opacity:1;}
 .social-btn{width:34px;height:34px;border-radius:var(--r-s);display:flex;align-items:center;justify-content:center;background:transparent;border:1px solid rgba(240,236,225,.28);color:var(--creme);transition:border-color .15s,color .15s;flex-shrink:0;}
 .social-btn:hover{border-color:var(--gold);color:var(--gold);}
 
-/* Darkmode-Umschalter: zeigt je nach aktivem Theme Sonne oder Mond,
-   rein per CSS gesteuert (kein JS-DOM-Umbau nötig). */
-.theme-toggle{width:34px;height:34px;border-radius:var(--r-s);display:flex;align-items:center;justify-content:center;background:transparent;border:1px solid rgba(240,236,225,.28);color:var(--creme);cursor:pointer;flex-shrink:0;transition:border-color .15s,color .15s;}
-.theme-toggle:hover{border-color:var(--gold);color:var(--gold);}
 
 /* Sprachwahl als Text: aktuelle Sprache voll, die andere als leiser Link */
 .lang-switch{display:flex;align-items:center;gap:6px;font-size:var(--fs-2);font-weight:600;color:var(--text);flex-shrink:0;}
 .lang-switch .sep{color:var(--text-muted);}
 .lang-switch a{color:var(--text-muted);transition:color .15s;}
 .lang-switch a:hover{color:var(--accent);}
-.theme-toggle svg{display:block;}
-.theme-toggle .icon-sun{display:none;}
-:root[data-theme="dark"] .theme-toggle .icon-moon{display:none;}
-:root[data-theme="dark"] .theme-toggle .icon-sun{display:block;}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .theme-toggle .icon-moon{display:none;}
-  :root:not([data-theme="light"]) .theme-toggle .icon-sun{display:block;}
-}
 .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:8px;color:var(--text);flex-shrink:0;}
 @media (max-width:1140px){
   header{position:sticky;}
@@ -359,6 +280,20 @@ nav.main-nav a:hover,nav.main-nav a.active{opacity:1;}
    bleibt in Hell und Dunkel identisch. */
 .hero,.page-hero{background:var(--hero-bg);color:var(--creme);}
 .hero{padding:120px 24px 104px;}
+/* Startseite: Gruppenbild der vier Partner als Wasserzeichen in der Weinfläche.
+   Schwarzweiß-Foto, weich ins Wein gemischt (soft-light) und nach links
+   ausgeblendet, damit Überschrift und Button frei bleiben. */
+.hero-foto{position:relative;overflow:hidden;isolation:isolate;}
+.hero-foto::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:url(bilder/hero-partner-1600.jpg) right center/auto 100% no-repeat;
+  mix-blend-mode:soft-light;opacity:.5;
+  -webkit-mask-image:linear-gradient(to right,transparent 30%,#000 72%);
+          mask-image:linear-gradient(to right,transparent 30%,#000 72%);}
+@media (max-width:760px){
+  .hero-foto::before{background-image:url(bilder/hero-partner-900.jpg);background-position:right bottom;background-size:auto 62%;opacity:.42;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 35%,#000 80%);
+            mask-image:linear-gradient(to bottom,transparent 35%,#000 80%);}
+}
 .page-hero{padding:96px 24px 64px;}
 .hero-panel{max-width:820px;margin:0;text-align:left;}
 .eyebrow{display:block;font-size:var(--fs-1);font-weight:600;letter-spacing:var(--ls-wide);text-transform:uppercase;color:var(--creme-muted);margin-bottom:16px;}
@@ -408,12 +343,16 @@ section .container p.section-lead:last-child{margin-bottom:0;}
 
 .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
 .grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;}
+/* Branchen auf der Startseite: sechs Kacheln, nur Nummer und Überschrift. */
+.grid-6{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.branchen .card h3{margin:0;}
 .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
 .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;}
 /* Partnerkarten: vier nebeneinander erst ab 1141 px, darunter zwei – sonst
    passen die ausgeschriebenen Berufstitel nicht in eine Zeile. */
 @media (max-width:1140px){ .grid-4{grid-template-columns:repeat(2,1fr);} }
 @media (max-width:960px){ .grid-4{grid-template-columns:repeat(2,1fr);} .grid-5{grid-template-columns:repeat(2,1fr);} .grid-3{grid-template-columns:1fr;} .grid-2{grid-template-columns:1fr;} }
+@media (max-width:960px){ .grid-6{grid-template-columns:repeat(2,1fr);} }
 @media (max-width:560px){ .grid-4{grid-template-columns:1fr;} .grid-5{grid-template-columns:1fr;} }
 
 /* Kacheln: helle Papierfläche mit feinem Rand — kein Glas, kein Schatten.
