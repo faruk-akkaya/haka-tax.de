@@ -289,18 +289,19 @@ nav.main-nav a:hover,nav.main-nav a.active{opacity:1;}
 .hero,.page-hero{background:var(--hero-bg);color:var(--creme);}
 .hero{padding:120px 24px 104px;}
 /* Startseite: Gruppenbild der vier Partner als Wasserzeichen in der Weinfläche.
-   Schwarzweiß-Foto, weich ins Wein gemischt (soft-light) und nach links
-   ausgeblendet, damit Überschrift und Button frei bleiben. */
+   Schwarzweiß-Foto, ins Wein gemischt (soft-light). Die Ebene ist genau so
+   breit wie das Foto (3:2) und rechtsbündig; die Maske blendet das Foto selbst
+   nach links weich aus – so entsteht auch auf breiten Bildschirmen keine Kante. */
 .hero-foto{position:relative;overflow:hidden;isolation:isolate;}
-.hero-foto::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:url(bilder/hero-partner-1600.jpg) right center/auto 100% no-repeat;
-  mix-blend-mode:soft-light;opacity:.5;
-  -webkit-mask-image:linear-gradient(to right,transparent 30%,#000 72%);
-          mask-image:linear-gradient(to right,transparent 30%,#000 72%);}
+.hero-foto::before{content:"";position:absolute;top:0;right:0;bottom:0;height:100%;aspect-ratio:3/2;z-index:-1;pointer-events:none;
+  background:url(bilder/hero-partner-1600.jpg) center/cover no-repeat;
+  mix-blend-mode:soft-light;opacity:.85;
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 40%);
+          mask-image:linear-gradient(to right,transparent 0%,#000 40%);}
 @media (max-width:760px){
-  .hero-foto::before{background-image:url(bilder/hero-partner-900.jpg);background-position:right bottom;background-size:auto 62%;opacity:.42;
-    -webkit-mask-image:linear-gradient(to bottom,transparent 35%,#000 80%);
-            mask-image:linear-gradient(to bottom,transparent 35%,#000 80%);}
+  .hero-foto::before{top:auto;left:0;width:100%;height:auto;background-image:url(bilder/hero-partner-900.jpg);opacity:.85;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 45%);
+            mask-image:linear-gradient(to bottom,transparent 0%,#000 45%);}
 }
 .page-hero{padding:96px 24px 64px;}
 .hero-panel{max-width:820px;margin:0;text-align:left;}
@@ -334,14 +335,14 @@ nav.main-nav a:hover,nav.main-nav a.active{opacity:1;}
   .page-hero h1{font-size:var(--fs-5);}
 }
 
-/* Ein Abschnittsabstand für alle Seiten: 96 px am Desktop, 64 px mobil. */
-section,.section-tight{padding:96px 24px;}
+/* Ein Abschnittsabstand für alle Seiten: 48 px am Desktop, 36 px mobil. */
+section,.section-tight{padding:48px 24px;}
 /* .section-alt malt keinen eigenen Hintergrund: die ganze Seite steht auf
    einem einzigen weißen Grund, damit an Section-Grenzen keine Kanten
    entstehen. Die Klasse bleibt im Markup bestehen, ist aber ein No-Op. */
 .section-alt{}
 @media (max-width:640px){
-  section,.section-tight{padding:64px 20px;}
+  section,.section-tight{padding:36px 20px;}
 }
 h2.section-title{font-size:var(--fs-5);font-weight:600;letter-spacing:var(--ls-tight);line-height:1.2;margin:0 0 16px;color:var(--text);}
 /* Sehr schmale Handys: große Überschriften wachsen mit der Bildschirmbreite mit,
@@ -352,7 +353,7 @@ h2.section-title{font-size:var(--fs-5);font-weight:600;letter-spacing:var(--ls-t
   .hero h1{font-size:clamp(30px, 9.6vw, var(--fs-6));}
 }
 h2.section-title.small{font-size:var(--fs-4);}
-p.section-lead{font-size:var(--fs-3);color:var(--text-body);max-width:65ch;line-height:1.6;margin:0 0 48px;}
+p.section-lead{font-size:var(--fs-3);color:var(--text-body);max-width:65ch;line-height:1.6;margin:0 0 32px;}
 section .container > p.section-lead:last-child,
 section .container p.section-lead:last-child{margin-bottom:0;}
 
@@ -419,6 +420,10 @@ section .container p.section-lead:last-child{margin-bottom:0;}
 @media (max-width:1140px){ .person .role .titel{--karte:calc((100cqi - 24px) / 2);} }
 @media (max-width:560px){ .person .role .titel{--karte:100cqi;} }
 .role-line{font-size:var(--fs-2);color:var(--accent);font-weight:600;margin:-8px 0 16px;}
+/* Teamseite, Herr Gsänger: Foto etwas größer als die Partnerporträts, aber
+   nicht mehr halbe Seitenbreite. */
+.grid-2.gs-grid{grid-template-columns:minmax(0,360px) 1fr;gap:48px;}
+@media (max-width:960px){ .grid-2.gs-grid{grid-template-columns:1fr;gap:28px;} .gs-grid .shot{max-width:420px;} }
 .person p{font-size:var(--fs-2);line-height:1.55;color:var(--text-body);margin:0;}
 /* Beruflicher Werdegang in der Partnerkarte: Zeitraum klein und kräftig, darunter die Station. */
 .person .cv{margin-top:14px;padding-top:14px;border-top:1px solid var(--border);}
@@ -431,7 +436,7 @@ section .container p.section-lead:last-child{margin-bottom:0;}
 /* CTA band */
 /* Abschluss-Band: auf dem Seitengrund, durch eine feine Linie abgesetzt —
    die Weinfläche ist dem Footer vorbehalten. */
-.cta-band{background:var(--bg);color:var(--text);padding:96px 24px;text-align:center;border-top:1px solid var(--border);}
+.cta-band{background:var(--bg);color:var(--text);padding:56px 24px;text-align:center;border-top:1px solid var(--border);}
 .cta-band h2{font-size:var(--fs-5);margin:0 0 24px;font-weight:600;}
 .cta-band p{font-size:var(--fs-3);color:var(--text-body);margin:-8px auto 24px;max-width:65ch;}
 .cta-band .cta-btn{margin-top:6px;}
@@ -638,7 +643,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 
 /* ---------- Startseite: kurze Abschnitte ----------
    Zweispaltig: Text links, Bild bzw. Bildplatzhalter rechts. */
-.grid-2.split{align-items:center;gap:64px;}
+.grid-2.split{align-items:center;gap:48px;}
 .grid-2.split .section-lead{margin-bottom:24px;}
 /* „So arbeiten wir": drei Kurzsätze untereinander */
 .ways{display:grid;gap:24px;margin-top:8px;}
