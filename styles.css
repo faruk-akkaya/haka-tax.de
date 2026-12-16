@@ -673,7 +673,7 @@ p.section-lead.note{font-size:var(--fs-2);margin-top:24px;}
 
 /* Bildkacheln in den Branchen-Karten: Bild bündig oben, Text darunter */
 .card.has-shot{padding:0;overflow:hidden;}
-.card.has-shot .ph{border-radius:0;border-width:0 0 1.5px;}
+.card.has-shot .shot{border-radius:0;}
 .card.has-shot .inner{padding:24px 32px 32px;}
 .card.has-shot h3{font-size:var(--fs-4);}
 
