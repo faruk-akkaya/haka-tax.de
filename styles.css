@@ -156,6 +156,14 @@ body{
    zusammen mit overflow-wrap oben sorgt dafür, dass ein zu langes Wort
    sauber umbricht statt die Seite zu sprengen. */
 body > *{min-width:0;width:100%;}
+/* Zeilenumbruch: Ein Wort, das nicht mehr in die Zeile passt, rutscht immer
+   als Ganzes in die nächste Zeile. Lange Wörter (main.js umschließt sie mit
+   .wort) sind dafür ein unteilbarer Block. Nur wenn ein Wort allein breiter
+   ist als die ganze Zeile – etwa „Berufshaftpflichtversicherung“ auf einem
+   schmalen Handy –, wird es innerhalb des Blocks nach Silben mit Bindestrich
+   getrennt (Wörterbuch des Browsers, Sprache aus <html lang>), statt wie
+   vorher an beliebiger Stelle zerschnitten zu werden. */
+.wort{display:inline-block;max-width:100%;-webkit-hyphens:auto;hyphens:auto;}
 a{color:inherit;text-decoration:none;}
 /* Zwei Schriftgewichte: 400 für Text, 600 für Überschriften und Betonung. */
 h1,h2,h3,h4,b,strong{font-weight:600;}
@@ -336,6 +344,13 @@ section,.section-tight{padding:96px 24px;}
   section,.section-tight{padding:64px 20px;}
 }
 h2.section-title{font-size:var(--fs-5);font-weight:600;letter-spacing:var(--ls-tight);line-height:1.2;margin:0 0 16px;color:var(--text);}
+/* Sehr schmale Handys: große Überschriften wachsen mit der Bildschirmbreite mit,
+   damit lange Wörter wie „Datenschutzerklärung“ oder „Branchenschwerpunkte“
+   ganz in die Zeile passen und nicht getrennt werden müssen. */
+@media (max-width:400px){
+  .page-hero h1,.page-hero.compact-hero h1,h2.section-title{font-size:clamp(21px, 6.5vw, var(--fs-5));}
+  .hero h1{font-size:clamp(30px, 9.6vw, var(--fs-6));}
+}
 h2.section-title.small{font-size:var(--fs-4);}
 p.section-lead{font-size:var(--fs-3);color:var(--text-body);max-width:65ch;line-height:1.6;margin:0 0 48px;}
 section .container > p.section-lead:last-child,
@@ -353,6 +368,7 @@ section .container p.section-lead:last-child{margin-bottom:0;}
 @media (max-width:1140px){ .grid-4{grid-template-columns:repeat(2,1fr);} }
 @media (max-width:960px){ .grid-4{grid-template-columns:repeat(2,1fr);} .grid-5{grid-template-columns:repeat(2,1fr);} .grid-3{grid-template-columns:1fr;} .grid-2{grid-template-columns:1fr;} }
 @media (max-width:960px){ .grid-6{grid-template-columns:repeat(2,1fr);} }
+@media (max-width:560px){ .grid-6{grid-template-columns:1fr;} }
 @media (max-width:560px){ .grid-4{grid-template-columns:1fr;} .grid-5{grid-template-columns:1fr;} }
 
 /* Kacheln: helle Papierfläche mit feinem Rand — kein Glas, kein Schatten.
