@@ -23,31 +23,6 @@
   window.addEventListener('scroll', sync, { passive: true });
 })();
 
-// Darkmode: manueller Umschalter im Header. Ohne gespeicherte Wahl folgt die
-// Seite der Systemeinstellung (per CSS @media prefers-color-scheme); das
-// blockierende Inline-Script im <head> setzt data-theme bereits vor dem
-// ersten Rendern, dieses Skript übernimmt nur noch Klick-Handling und Icon.
-(function(){
-  var btn = document.querySelector('.theme-toggle');
-  if(!btn) return;
-  var root = document.documentElement;
-  function isDark(){
-    var stored = root.dataset.theme;
-    if(stored) return stored === 'dark';
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
-  }
-  function syncPressed(){
-    btn.setAttribute('aria-pressed', isDark() ? 'true' : 'false');
-  }
-  syncPressed();
-  btn.addEventListener('click', function(){
-    var next = isDark() ? 'light' : 'dark';
-    root.dataset.theme = next;
-    try{ localStorage.setItem('haka-theme', next); }catch(e){}
-    syncPressed();
-  });
-})();
-
 // Adresse: je nach Gerät zu Apple Maps oder Google Maps verlinken
 (function(){
   var link = document.getElementById('mapsLink');
@@ -131,8 +106,8 @@
   });
 })();
 
-// Copyright-Jahr im Footer automatisch aktuell halten
+// Copyright-Jahr im Footer: ab dem Start von haka-tax (2027) automatisch aktuell
 (function(){
   var el = document.getElementById('copyYear');
-  if(el) el.textContent = new Date().getFullYear();
+  if(el) el.textContent = Math.max(2027, new Date().getFullYear());
 })();
