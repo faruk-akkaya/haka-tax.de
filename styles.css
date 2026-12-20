@@ -289,17 +289,26 @@ nav.main-nav a:hover,nav.main-nav a.active{opacity:1;}
 .hero,.page-hero{background:var(--hero-bg);color:var(--creme);}
 .hero{padding:120px 24px 104px;}
 /* Startseite: Gruppenbild der vier Partner als Wasserzeichen in der Weinfläche.
-   Schwarzweiß-Foto, ins Wein gemischt (soft-light). Die Ebene ist genau so
-   breit wie das Foto (3:2) und rechtsbündig; die Maske blendet das Foto selbst
-   nach links weich aus – so entsteht auch auf breiten Bildschirmen keine Kante. */
+   Schwarzweiß-Foto, ins Wein gemischt (soft-light), unten rechts. Das Bild ist
+   links um eine halbe Fotobreite verlängert: Dort läuft der Wandton weich in
+   Neutralgrau aus. Alle vier Personen bleiben so gleich gut sichtbar; der
+   Übergang ins Wein beginnt erst links neben der ersten Person.
+   Höhe: volle Einstiegshöhe, höchstens so hoch, dass das Foto selbst in die
+   Bildschirmbreite passt (66,667vw = 100vw / 1,5) – sonst würde links eine
+   Person abgeschnitten. */
 .hero-foto{position:relative;overflow:hidden;isolation:isolate;}
-.hero-foto::before{content:"";position:absolute;top:0;right:0;bottom:0;height:100%;aspect-ratio:3/2;z-index:-1;pointer-events:none;
-  background:url(bilder/hero-partner-1600.jpg) center/cover no-repeat;
+.hero-foto::before{content:"";position:absolute;right:0;bottom:0;height:min(100%, 66.667vw);aspect-ratio:2400/1067;z-index:-1;pointer-events:none;
+  background:url(bilder/hero-partner-breit-2400.jpg) center/cover no-repeat;
   mix-blend-mode:soft-light;opacity:.85;
-  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 40%);
-          mask-image:linear-gradient(to right,transparent 0%,#000 40%);}
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 30%);
+          mask-image:linear-gradient(to right,transparent 0%,#000 30%);}
 @media (max-width:760px){
-  .hero-foto::before{top:auto;left:0;width:100%;height:auto;background-image:url(bilder/hero-partner-900.jpg);opacity:.85;
+  .hero-foto::before{background-image:url(bilder/hero-partner-breit-1350.jpg);}
+}
+/* Hochkant-Handys: Foto unten über die volle Breite, nach oben weich
+   ausgeblendet, damit Überschrift und Buttons frei bleiben. */
+@media (max-width:440px){
+  .hero-foto::before{
     -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 45%);
             mask-image:linear-gradient(to bottom,transparent 0%,#000 45%);}
 }
