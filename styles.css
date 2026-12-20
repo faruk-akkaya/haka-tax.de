@@ -305,12 +305,14 @@ nav.main-nav a:hover,nav.main-nav a.active{opacity:1;}
 @media (max-width:760px){
   .hero-foto::before{background-image:url(bilder/hero-partner-breit-1350.jpg);}
 }
-/* Hochkant-Handys: Foto unten über die volle Breite, nach oben weich
-   ausgeblendet, damit Überschrift und Buttons frei bleiben. */
-@media (max-width:440px){
-  .hero-foto::before{
-    -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 45%);
-            mask-image:linear-gradient(to bottom,transparent 0%,#000 45%);}
+/* Handys (bis 560 px): eigenes Bild, oben um die halbe Fotohöhe verlängert.
+   Darin läuft die Wand weich ins Wein aus – der Übergang liegt über den Köpfen,
+   die Gesichter bleiben voll sichtbar. Ebene quadratisch über die volle Breite;
+   ragt sie über den Einstieg hinaus, wird nur die Auslaufzone abgeschnitten. */
+@media (max-width:560px){
+  .hero-foto::before{left:0;width:100%;height:auto;aspect-ratio:1/1;
+    background-image:url(bilder/hero-partner-hoch-900.jpg);background-position:center bottom;
+    -webkit-mask-image:none;mask-image:none;}
 }
 .page-hero{padding:96px 24px 64px;}
 .hero-panel{max-width:820px;margin:0;text-align:left;}
